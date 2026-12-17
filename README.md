@@ -35,6 +35,7 @@ The full plan is in [PLAN.md](PLAN.md).
 | 17 | Goods in transit, accruing freight and duty at departure, clearing estimates with bills, variances to the goods | EventBridge rule to SQS, posting Lambda with partial batch failures, posting rules as data, advisory lock | [Every event in the container's life is a journal entry](docs/articles/17-every-event-in-the-containers-life-is-a-journal-entry.md) |
 | 18 | Functional vs foreign currency, booking at the invoice date, month-end revaluation, realized and unrealized FX, the bank's spread | Frankfurter (ECB) client, EventBridge Scheduler, insert-only rates table, FX Lambdas | [The invoice was 44,300 yuan. What did it cost in dollars?](docs/articles/18-the-invoice-was-44300-yuan-what-did-it-cost-in-dollars.md) |
 | 19 | Contribution margin per order, weighted average COGS, estimated vs final margin, splitting a landed cost true-up between COGS and stock, refunds | Shopify webhooks on an EventBridge partner event source, sales Lambda behind SQS, versioned append-only margins | [The profit you reported before the freight bill arrived](docs/articles/19-the-profit-you-reported-before-the-freight-bill-arrived.md) |
+| 21 | Exceptions as the job: 34 types with one owner each, SLAs in New York business hours, what resolved means, bank changes closed by call-back | Exception queue on Aurora with an append-only history, Cognito groups as roles with MFA, HTTP API with a JWT authorizer, inbox on S3 and CloudFront, hourly aging to CloudWatch and SNS | [When agents take the routine work, the exceptions are the job](docs/articles/21-when-agents-take-the-routine-work-the-exceptions-are-the-job.md) |
 
 ## Run it locally
 
@@ -58,7 +59,8 @@ integrations/        clients for outside APIs (Titan embeddings, Terminal49 and 
 agents/              AgentCore Runtime agents (Strands), one folder and container each
 lambdas/             thin handlers
 truemargin_stack/    CDK stacks
-scripts/             sample document generator, live Titan check
+scripts/             sample document generator, live Titan check, exception seed
+web/                 static pages (the exception inbox)
 tests/               unit, contract, db, infra
 docs/                adr/, diagrams/ (.drawio + .png), articles/ (+ covers)
 ```
