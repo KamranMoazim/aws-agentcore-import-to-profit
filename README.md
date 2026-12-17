@@ -29,6 +29,7 @@ The full plan is in [PLAN.md](PLAN.md).
 | 4 | Supplier codes vs your SKUs: variants, units of measure (sets, cartons, dozens), what a wrong match costs | Titan Text Embeddings V2, pgvector HNSW in Aurora, MatchItems step, item API with confirm once by IAM identity | [Your supplier's SKU is not your SKU](docs/articles/04-your-suppliers-sku-is-not-your-sku.md) |
 | 11 | Warehouse receiving: stated, packed, received, damaged; FOB damage is ours to claim; the ASN check | Cin7 Core API client (header auth, 60 calls/min, 429), EventBridge Scheduler, Secrets Manager, receipts stored once by content hash | [What arrived is a fact. What was invoiced is a claim](docs/articles/11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md) |
 | 16 | Double entry, an importer's chart of accounts, USD books with yuan payables, reversals not edits | Ledger schema on Aurora, deferred constraint triggers, append-only journal, idempotent ledger API | [Port the ledger rules into the database](docs/articles/16-port-the-ledger-rules-into-the-database.md) |
+| 17 | Goods in transit, accruing freight and duty at departure, clearing estimates with bills, variances to the goods | EventBridge rule to SQS, posting Lambda with partial batch failures, posting rules as data, advisory lock | [Every event in the container's life is a journal entry](docs/articles/17-every-event-in-the-containers-life-is-a-journal-entry.md) |
 
 ## Run it locally
 
